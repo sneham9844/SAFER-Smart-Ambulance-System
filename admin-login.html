@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAFER | Admin Login</title>
+  <link rel="stylesheet" href="ambulance.css">
+</head>
+<body class="public-login-page">
+  <header class="navbar command-topbar">
+    <div class="topbar-title">
+      <span class="eyebrow">SAFER · SECURE ACCESS</span>
+      <strong>Emergency Response System</strong>
+      <small>Administrator sign in</small>
+    </div>
+    <div class="topbar-tools">
+      <nav class="entry-role-access" aria-label="Public navigation">
+        <a href="index.html">Emergency Reporting</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="login-card" id="loginPanel">
+      <div class="section-heading">
+        <span class="eyebrow">SECURE ACCESS · SAFER</span>
+        <h1>Welcome back</h1>
+        <p>Sign in to manage ambulance allocation and emergency response.</p>
+      </div>
+      <div class="role-switch" role="group" aria-label="Login type">
+        <button class="role-tab active" data-role="admin" type="button">Admin</button>
+        <button class="role-tab" data-role="driver" type="button">Ambulance Driver</button>
+      </div>
+      <form id="loginForm">
+        <div class="field admin-field">
+          <label for="username">Admin username</label>
+          <input id="username" autocomplete="username" placeholder="Enter admin username">
+        </div>
+        <div class="field admin-field">
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" placeholder="Enter password">
+        </div>
+        <div class="field driver-field" hidden>
+          <label for="driverId">Driver ID</label>
+          <input id="driverId" autocomplete="username" placeholder="Example: DRV001">
+        </div>
+        <div class="field driver-field" hidden>
+          <label for="pin">Driver PIN</label>
+          <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Enter your PIN">
+        </div>
+        <button class="primary-btn full-btn" type="submit">Sign in <span>→</span></button>
+        <p class="form-message" id="loginMessage" role="status" aria-live="polite"></p>
+      </form>
+      <p class="login-note">Prototype access only. Ask the project administrator for your login details.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>SAFER · Secure operations access</span>
+    <span>Prototype only · Not connected to emergency dispatch services</span>
+  </footer>
+  <script src="admin-login.js"></script>
+</body>
+</html>

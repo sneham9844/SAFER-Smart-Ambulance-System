@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAFER | Hospital Navigation</title>
+  <link rel="stylesheet" href="hospital-navigation.css">
+  <link rel="stylesheet" href="ambulance.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+  <aside class="command-sidebar" aria-label="SAFER primary navigation">
+    <a class="brand" href="index.html"><span class="brand-icon">✚</span><span>SAFER<small>EMERGENCY RESPONSE</small></span></a>
+    <span class="sidebar-section-label">OPERATIONS</span>
+    <nav class="sidebar-nav">
+      <a href="admin-dashboard.html" class="sidebar-link"><span class="sidebar-icon">⌂</span>Admin Dashboard</a>
+      <a href="index.html" class="sidebar-link"><span class="sidebar-icon">⌖</span>Emergency Reporting</a>
+      <a href="ambulance.html" class="sidebar-link"><span class="sidebar-icon">▰</span>Ambulance Management</a>
+      <a href="hospital-navigation.html" class="sidebar-link active" aria-current="page"><span class="sidebar-icon">✚</span>Hospital Navigation</a>
+      <a href="hospital-management.html" class="sidebar-link"><span class="sidebar-icon">▦</span>Hospital Directory</a>
+    </nav>
+    <div class="sidebar-footer">
+      <span class="sidebar-section-label">ACCESS</span>
+      <span class="sidebar-access-label">Administrator console</span>
+      <button class="sidebar-logout" id="logoutBtn" type="button" hidden>Log out</button>
+    </div>
+  </aside>
+
+  <header class="navbar command-topbar">
+    <div class="topbar-title"><span class="eyebrow">SAFER · HOSPITAL COORDINATION</span><strong>Emergency Response System</strong><small>Every Second Can Save a Life.</small></div>
+    <div class="topbar-tools">
+      <span class="prototype-state"><i></i> Prototype · Simulated coordination</span>
+      <span class="notification-indicator" title="Notifications are not connected in this prototype" aria-label="Notifications are not connected">!</span>
+      <span class="profile-chip"><span class="profile-avatar">AD</span> Admin console</span>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="login-card" id="loginPanel">
+      <div class="section-heading">
+        <span class="eyebrow">ADMIN ACCESS · SAFER</span>
+        <h1>Hospital navigation</h1>
+        <p>Hospital Navigation uses the same administrator session as Ambulance Management.</p>
+      </div>
+      <p class="form-message" id="loginMessage" role="status">This page requires an administrator session. Sign in through Admin Login to continue.</p>
+      <a class="primary-btn full-btn shared-admin-login" href="admin-login.html?role=admin">Open Admin Login <span>→</span></a>
+    </section>
+
+    <section id="adminPanel" hidden>
+      <div class="page-heading">
+        <div><span class="eyebrow">THIRD INTERFACE · ADMIN CONFIRMATION REQUIRED</span><h1>Hospital navigation &amp; traffic simulation</h1><p>Choose an active assignment, review its saved destination or compare verified directory entries, then confirm the hospital journey.</p></div>
+      </div>
+
+      <section class="panel journey-setup">
+        <div class="panel-heading"><div><span class="eyebrow">ACTIVE ASSIGNMENT</span><h2>Assignment and destination</h2></div><button class="outline-btn" id="refreshAssignmentsBtn" type="button">Refresh assignment status</button></div>
+        <div class="field assignment-picker">
+          <label for="assignmentSelect">Assigned emergency</label>
+          <select id="assignmentSelect"><option value="">Loading assignments…</option></select>
+        </div>
+        <div id="assignmentDetails" class="assignment-details"><p>Select an active assignment. Its already-assigned ambulance will be loaded automatically.</p></div>
+
+        <div class="destination-grid">
+          <section class="destination-card">
+            <h3>Hospital destination</h3>
+            <p id="hospitalPreference" class="simulation-help" role="status">Select an active assignment to load its reporter preference or directory recommendations.</p>
+            <section id="hospitalDirectoryPanel" class="registered-hospital-directory" hidden>
+              <h4>Registered hospital directory</h4>
+              <p id="hospitalDirectoryMessage" class="simulation-help" role="status"></p>
+              <div id="hospitalDirectoryList" class="registered-hospital-list"></div>
+            </section>
+            <div id="destinationOptions" class="hospital-options" role="radiogroup" aria-label="Saved hospital destinations"></div>
+            <div class="manual-hospital-search">
+              <label for="hospitalSearch">Search the saved hospital directory</label>
+              <div class="hospital-search-controls">
+                <input type="search" id="hospitalSearch" placeholder="Filter saved hospitals by name or address." autocomplete="off">
+                <button class="outline-btn" type="button" id="searchHospitalsBtn">Search</button>
+              </div>
+              <p id="hospitalSearchMessage" class="simulation-help" role="status">All saved hospitals are shown. Type to filter the directory.</p>
+              <div id="hospitalSearchResults" class="hospital-options" role="radiogroup" aria-label="Hospital directory search results"></div>
+            </div>
+            <p id="selectedHospitalDetails" class="hospital-route-details"></p>
+            <button class="primary-btn full-btn" id="confirmHospitalBtn" type="button" disabled>Confirm hospital destination</button>
+            <p id="journeyMessage" class="simulation-help" role="status"></p>
+          </section>
+
+          <section class="journey-map-card">
+            <div class="panel-heading"><div><span class="eyebrow">OSRM ROAD ROUTE</span><h3>Ambulance-to-hospital journey</h3></div></div>
+            <div class="simulation-map-wrap">
+              <div id="hospitalJourneyMap" role="region" aria-label="Hospital journey map"></div>
+              <div id="hospitalJourneyNotice" class="map-simulation-notice" role="status" aria-live="polite" hidden></div>
+              <div class="map-info-panel"><strong>ROUTE DATA</strong><span>OSRM route · Not live GPS tracking</span></div>
+            </div>
+            <div class="map-legend" aria-label="Map legend">
+              <span><i class="legend-symbol ambulance-symbol"></i>Ambulance</span>
+              <span><i class="legend-symbol emergency-symbol"></i>Emergency pickup</span>
+              <span><i class="legend-symbol hospital-symbol"></i>Hospital</span>
+              <span><i class="legend-symbol route-symbol"></i>Selected OSRM route</span>
+            </div>
+            <p id="routeSummary" class="map-caption">The saved emergency pickup location and confirmed OSRM route will appear here. This is a visual simulation, not live GPS tracking.</p>
+            <section id="routeComparisonPanel" class="route-comparison-panel" hidden>
+              <div class="route-comparison-heading">
+                <div><span class="eyebrow">OSRM ALTERNATIVES</span><h3>Compare hospital routes</h3></div>
+                <div class="route-comparison-actions">
+                  <span id="routeComparisonCount" class="route-count"></span>
+                  <button class="outline-btn" id="compareAlternateRoutesBtn" type="button" hidden>Compare alternative routes</button>
+                </div>
+              </div>
+              <p id="routeComparisonMessage" class="simulation-help" role="status"></p>
+              <div id="routeComparisonOptions" class="route-comparison-options" role="radiogroup" aria-label="OSRM hospital route options"></div>
+              <p id="routeSelectionSummary" class="route-selection-summary"></p>
+              <button class="primary-btn" id="confirmRouteBtn" type="button" hidden disabled>Confirm selected route</button>
+            </section>
+            <section id="hospitalNotification" class="hospital-notification" aria-live="polite" hidden>
+              <div class="hospital-notification-heading">
+                <span class="eyebrow">DEMO SIMULATION STATUS</span>
+                <strong id="hospitalNotificationStatus">Ready for simulation</strong>
+              </div>
+              <dl class="hospital-notification-details">
+                <div><dt>Destination hospital</dt><dd id="hospitalNotificationName">—</dd></div>
+                <div><dt>Ambulance</dt><dd id="hospitalNotificationAmbulance">—</dd></div>
+                <div><dt>Emergency</dt><dd id="hospitalNotificationEmergency">—</dd></div>
+                <div><dt>Estimated arrival</dt><dd id="hospitalNotificationEta">—</dd></div>
+              </dl>
+              <p id="hospitalArrivalMessage" class="hospital-arrival-message" hidden>ARRIVED AT HOSPITAL</p>
+              <p id="hospitalArrivalCountdown" class="hospital-arrival-countdown" role="status" aria-live="polite" hidden></p>
+              <p class="notification-disclaimer">Simulation notice only. No real hospital has been contacted and this is not live vehicle tracking.</p>
+            </section>
+            <div id="simulationControls" class="simulation-controls-panel" hidden>
+              <span class="eyebrow">DEMO SIMULATION · NOT LIVE GPS</span>
+              <div class="simulation-buttons" aria-label="Journey simulation controls">
+                <button class="primary-btn" id="startSimulationBtn" type="button" disabled>Start Hospital Journey Simulation</button>
+                <button class="outline-btn" id="pauseSimulationBtn" type="button" disabled>Pause Simulation</button>
+                <button class="outline-btn" id="resumeSimulationBtn" type="button" disabled>Resume Simulation</button>
+                <button class="outline-btn" id="replayHospitalBtn" type="button" disabled>Replay Simulation</button>
+                <button class="outline-btn" id="resetSimulationBtn" type="button" disabled>Reset Simulation</button>
+              </div>
+              <details class="simulation-timing">
+                <summary>Demonstration timing (seconds)</summary>
+                <div class="simulation-timing-grid">
+                  <label>Approach <input id="timingApproach" type="number" min="0.25" max="30" step="0.25" value="3"></label>
+                  <label>Green to yellow <input id="timingYellow" type="number" min="0.25" max="30" step="0.25" value="2"></label>
+                  <label>All-red clearance <input id="timingClearance" type="number" min="0.25" max="30" step="0.25" value="2"></label>
+                  <label>Ambulance green <input id="timingPriority" type="number" min="0.25" max="30" step="0.25" value="4"></label>
+                  <label>Restore yellow <input id="timingRestore" type="number" min="0.25" max="30" step="0.25" value="2"></label>
+                </div>
+                <p>These are adjustable prototype demonstration timings, not real traffic-signal timings.</p>
+              </details>
+              <p id="simulationStatusMessage" class="simulation-help" role="status">Confirm a destination to prepare the route simulation.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="trafficPanel" class="panel traffic-coordination-panel" hidden>
+        <div class="panel-heading"><div><span class="eyebrow">SIMULATION ONLY</span><h2>Traffic signal coordination</h2></div></div>
+        <p class="simulation-help">Signals are simulated only for route-derived OSRM/OpenStreetMap junctions. At most five relevant intersections are shown. No real signal equipment is connected or controlled.</p>
+        <div class="traffic-grid">
+          <div>
+            <h3>Intersection signal states</h3>
+            <div id="trafficSignalList" class="traffic-signal-list"><p class="empty">No route intersections are available.</p></div>
+          </div>
+          <div>
+            <h3>Live traffic event log</h3>
+            <ol id="trafficEventLog" class="traffic-event-log" aria-live="polite"></ol>
+          </div>
+        </div>
+      </section>
+
+    </section>
+    <p class="global-message" id="globalMessage" role="status"></p>
+  </main>
+
+  <footer><span>SAFER · Hospital navigation prototype</span><span>Simulated movement and signals · Not live dispatch or GPS</span></footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="hospital-navigation.js"></script>
+</body>
+</html>

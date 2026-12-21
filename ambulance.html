@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAFER | Ambulance Management</title>
+  <link rel="stylesheet" href="ambulance.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+  <aside class="command-sidebar" aria-label="SAFER primary navigation">
+    <a class="brand" href="index.html"><span class="brand-icon">✚</span><span>SAFER<small>EMERGENCY RESPONSE</small></span></a>
+    <span class="sidebar-section-label">OPERATIONS</span>
+    <nav class="sidebar-nav">
+      <a href="admin-dashboard.html" class="sidebar-link"><span class="sidebar-icon">⌂</span>Admin Dashboard</a>
+      <a href="index.html" class="sidebar-link"><span class="sidebar-icon">⌖</span>Emergency Reporting</a>
+      <a href="ambulance.html" class="sidebar-link active" aria-current="page"><span class="sidebar-icon">▰</span>Ambulance Management</a>
+      <a href="hospital-navigation.html" class="sidebar-link"><span class="sidebar-icon">✚</span>Hospital Navigation</a>
+      <a href="hospital-management.html" class="sidebar-link"><span class="sidebar-icon">▦</span>Hospital Directory</a>
+    </nav>
+    <div class="sidebar-footer">
+      <span class="sidebar-section-label">ACCESS</span>
+      <span class="sidebar-access-label">Admin and driver portal</span>
+      <button class="sidebar-logout" id="logoutBtn" type="button" hidden>Log out</button>
+    </div>
+  </aside>
+
+  <header class="navbar command-topbar">
+    <div class="topbar-title"><span class="eyebrow">SAFER · OPERATIONS</span><strong>Emergency Response System</strong><small>Every Second Can Save a Life.</small></div>
+    <div class="topbar-tools">
+      <span class="prototype-state"><i></i> Prototype · Not live GPS</span>
+      <span class="notification-indicator" title="Notifications are not connected in this prototype" aria-label="Notifications are not connected">!</span>
+      <span class="profile-chip"><span class="profile-avatar">SA</span> Operations console</span>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="login-card" id="loginPanel">
+      <div class="section-heading">
+        <span class="eyebrow">SECURE ACCESS · SAFER</span>
+        <h1>Welcome back</h1>
+        <p>Sign in to manage ambulances or view a driver's assignment.</p>
+      </div>
+      <div class="role-switch" role="group" aria-label="Login type">
+        <button class="role-tab active" data-role="admin" type="button">Admin</button>
+        <button class="role-tab" data-role="driver" type="button">Ambulance Driver</button>
+      </div>
+      <form id="loginForm">
+        <div class="field admin-field">
+          <label for="username">Admin username</label>
+          <input id="username" autocomplete="username" placeholder="Enter admin username">
+        </div>
+        <div class="field admin-field">
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" placeholder="Enter password">
+        </div>
+        <div class="field driver-field" hidden>
+          <label for="driverId">Driver ID</label>
+          <input id="driverId" placeholder="Example: DRV001">
+        </div>
+        <div class="field driver-field" hidden>
+          <label for="pin">Driver PIN</label>
+          <input id="pin" type="password" inputmode="numeric" placeholder="Enter your PIN">
+        </div>
+        <button class="primary-btn full-btn" type="submit">Sign in <span>→</span></button>
+        <p class="form-message" id="loginMessage" role="status"></p>
+      </form>
+      <p class="login-note">Prototype access only. Ask the project administrator for your login details.</p>
+    </section>
+
+    <section id="adminPanel" hidden>
+      <div class="page-heading">
+        <div><span class="eyebrow">ADMINISTRATION</span><h1>Ambulance Management</h1><p>Monitor availability, manage ambulance records and coordinate assignments.</p></div>
+        <button class="primary-btn" id="showAddForm">＋ Add Ambulance</button>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon" aria-hidden="true">▰</span><span class="stat-label">Total ambulances</span><strong id="totalCount">0</strong><small>Registered vehicles</small></article>
+        <article class="stat-card"><span class="stat-icon" aria-hidden="true">⌁</span><span class="stat-label">Active assignments</span><strong id="activeAssignmentCount">0</strong><small>Not completed or cancelled</small></article>
+        <article class="stat-card"><span class="stat-icon available-icon" aria-hidden="true">✓</span><span class="stat-label">Available ambulances</span><strong class="green" id="availableCount">0</strong><small>Ready for assignment</small></article>
+        <article class="stat-card"><span class="stat-icon busy-icon" aria-hidden="true">◷</span><span class="stat-label">On duty ambulances</span><strong class="orange" id="onDutyCount">0</strong><small>Assigned or working an emergency</small></article>
+      </div>
+
+      <section class="panel add-panel" id="addPanel" hidden>
+        <div class="panel-heading"><div><span class="eyebrow">NEW RECORD</span><h2>Register an ambulance</h2></div><button class="icon-btn" id="closeAddForm" aria-label="Close">×</button></div>
+        <form id="ambulanceForm" class="form-grid">
+          <div class="field"><label for="vehicleNumber">Vehicle number *</label><input id="vehicleNumber" required placeholder="KA-09-AB-1234"></div>
+          <div class="field"><label for="driverName">Driver name *</label><input id="driverName" required placeholder="Enter driver name"></div>
+          <div class="field"><label for="driverPhone">Driver phone *</label><input id="driverPhone" required type="tel" placeholder="Enter phone number"></div>
+          <div class="field"><label for="currentLocation">Current location *</label><input id="currentLocation" required placeholder="Example: Nittuvalli, Davanagere"></div>
+          <div class="field"><label for="driverIdNew">Driver login ID *</label><input id="driverIdNew" required placeholder="Example: DRV001"></div>
+          <div class="field"><label for="driverPinNew">Temporary driver PIN *</label><input id="driverPinNew" required minlength="4" type="password" placeholder="At least 4 characters"></div>
+          <div class="field"><label for="latitude">Latitude (optional)</label><input id="latitude" type="number" step="any"></div>
+          <div class="field"><label for="longitude">Longitude (optional)</label><input id="longitude" type="number" step="any"><button class="outline-btn coordinate-pick" id="pickNewCoordinates" type="button">Select on map</button></div>
+          <div class="form-actions"><button type="button" class="outline-btn" id="cancelAdd">Cancel</button><button type="submit" class="primary-btn" id="saveAmbulanceBtn">Save Ambulance</button></div>
+        </form>
+        <p class="form-message" id="ambulanceMessage" role="status"></p>
+      </section>
+
+      <section class="panel add-panel edit-panel" id="editPanel" hidden>
+        <div class="panel-heading"><div><span class="eyebrow">EDIT RECORD</span><h2>Update ambulance details</h2></div><button class="icon-btn" id="closeEditForm" type="button" aria-label="Close">×</button></div>
+        <form id="editAmbulanceForm" class="form-grid">
+          <div class="field"><label for="editVehicleNumber">Registration number *</label><input id="editVehicleNumber" required></div>
+          <div class="field"><label for="editDriverName">Driver name *</label><input id="editDriverName" required></div>
+          <div class="field"><label for="editDriverPhone">Driver contact *</label><input id="editDriverPhone" required type="tel"></div>
+          <div class="field"><label for="editCurrentLocation">Registered location *</label><input id="editCurrentLocation" required></div>
+          <div class="field"><label for="editLatitude">Latitude (optional)</label><input id="editLatitude" type="number" step="any"></div>
+          <div class="field"><label for="editLongitude">Longitude (optional)</label><input id="editLongitude" type="number" step="any"><button class="outline-btn coordinate-pick" id="pickEditCoordinates" type="button">Select on map</button></div>
+          <div class="field"><label for="editStatus">Availability status *</label><select id="editStatus" required>
+            <option>Available</option><option>Maintenance</option><option>Assigned</option><option>Accepted</option>
+            <option>En Route</option><option>Arrived</option><option>Picked Up</option>
+                    </select></div>
+          <div class="form-actions"><button type="button" class="outline-btn" id="cancelEdit">Cancel</button><button type="submit" class="primary-btn" id="saveEditAmbulanceBtn">Save changes</button></div>
+        </form>
+        <p class="form-message" id="editMessage" role="status"></p>
+      </section>
+
+      <section class="panel emergency-reports-panel">
+        <div class="panel-heading"><div><span class="eyebrow">INCOMING REPORTS</span><h2>Incoming emergency reports</h2></div><span class="map-status">Pending reports are available for allocation</span></div>
+        <div id="incomingEmergencyReports" class="emergency-report-list"><p class="empty">Loading emergency reports…</p></div>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel map-panel">
+          <div class="panel-heading"><div><span class="eyebrow">LOCATION OVERVIEW</span><h2>Ambulance and emergency locations</h2></div><span class="map-status"><i></i> Davanagere · OpenStreetMap · OSRM routes</span></div>
+          <p class="map-caption">Only saved coordinates are used for allocation. If coordinates are missing, choose the correct point on the map. Routes and ETAs are provided by OSRM; this is not live GPS tracking.</p>
+          <div class="simulation-map-wrap">
+            <div id="map"></div>
+            <div id="adminSimulationNotice" class="map-simulation-notice" role="status" aria-live="polite" hidden></div>
+            <div class="map-info-panel"><strong>POSITION SOURCE</strong><span>Saved coordinates · Not live GPS</span></div>
+          </div>
+          <div class="map-legend" aria-label="Map legend">
+            <span><i class="legend-symbol ambulance-symbol"></i>Ambulance</span>
+            <span><i class="legend-symbol emergency-symbol"></i>Emergency</span>
+            <span><i class="legend-symbol hospital-symbol"></i>Hospital</span>
+            <span><i class="legend-symbol route-symbol"></i>OSRM route</span>
+          </div>
+          <div class="map-location-issues" id="mapLocationIssues" aria-live="polite"></div>
+        </section>
+        <section class="panel assignment-panel">
+          <div class="panel-heading"><div><span class="eyebrow">DISPATCH CONTROL</span><h2>Assign ambulance</h2></div></div>
+          <form id="assignmentForm">
+            <div class="field"><label for="emergencySelect">Pending emergency *</label><select id="emergencySelect" required><option value="">Loading reports…</option></select></div>
+            <div id="allocationDetails" class="recommendation-card" aria-live="polite"><p>Select a pending report to compare available ambulances by OSRM estimated road travel time.</p></div>
+            <button class="outline-btn coordinate-pick" id="pickEmergencyCoordinates" type="button" hidden>Select emergency location on map</button>
+            <div class="field"><label for="ambulanceSelect">Ambulance to assign *</label><select id="ambulanceSelect" required><option value="">Select an ambulance</option></select></div>
+            <button class="primary-btn full-btn" id="assignAmbulanceBtn" type="submit" disabled>Confirm Assignment <span>→</span></button>
+            <p class="form-message" id="assignmentMessage" role="status"></p>
+          </form>
+          <div class="assignment-hint"><strong>How allocation works</strong><p>The recommended vehicle has the lowest available OSRM road ETA. Assignment occurs only after admin confirmation.</p></div>
+          <section class="admin-journey-simulation" aria-labelledby="adminSimulationHeading">
+            <div class="panel-heading">
+              <div><span class="eyebrow">DEMO SIMULATION</span><h2 id="adminSimulationHeading">AMBULANCE JOURNEY SIMULATION</h2></div>
+            </div>
+            <div class="simulation-controls admin-simulation-controls">
+              <div class="field">
+                <label for="adminSimulationAssignment">Active assignment</label>
+                <select id="adminSimulationAssignment"><option value="">Loading assignments…</option></select>
+              </div>
+              <button class="outline-btn" id="adminWatchSimulationBtn" type="button" disabled>Watch Simulation</button>
+            </div>
+            <div class="admin-simulation-actions">
+              <button class="outline-btn" id="adminPauseSimulationBtn" type="button" disabled>Pause</button>
+              <button class="outline-btn" id="adminResumeSimulationBtn" type="button" disabled>Resume</button>
+              <button class="outline-btn" id="adminReplaySimulationBtn" type="button" disabled>Replay</button>
+              <button class="outline-btn" id="adminResetSimulationBtn" type="button" disabled>Reset</button>
+            </div>
+            <div id="adminSimulationAssignmentDetails" class="simulation-assignment-details" hidden></div>
+            <p id="adminSimulationMessage" class="simulation-help" role="status">After assignment, Demo Simulation will automatically progress through En Route, Arrived, and Picked Up.</p>
+          </section>
+          <button class="hospital-navigation-cta" id="openHospitalNavigationBtn" type="button" disabled>
+            <span class="hospital-navigation-cta-icon" aria-hidden="true">✚</span>
+            <span class="hospital-navigation-cta-copy">
+              <strong>Open Hospital Navigation</strong>
+              <small>Continue with the selected assignment to choose a hospital and review its OSRM route.</small>
+            </span>
+            <span class="hospital-navigation-cta-arrow" aria-hidden="true">→</span>
+          </button>
+          <p id="hospitalNavigationHint" class="hospital-navigation-hint" role="status">Select an active assignment above to continue.</p>
+        </section>
+      </div>
+
+      <section class="panel records-panel">
+        <div class="panel-heading"><div><span class="eyebrow">FLEET DIRECTORY</span><h2>Registered ambulances</h2></div><button class="outline-btn" id="refreshBtn">↻ Refresh</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Ambulance</th><th>Driver</th><th>Current location</th><th>Status</th><th>Action</th></tr></thead><tbody id="ambulanceRows"><tr><td colspan="5" class="empty">Loading ambulance records…</td></tr></tbody></table></div>
+      </section>
+    </section>
+
+    <section id="driverPanel" hidden>
+      <div class="page-heading"><div><span class="eyebrow">DRIVER PORTAL</span><h1>My Duty Dashboard</h1><p>View your current assignment and update your duty progress.</p></div><span class="driver-chip" id="driverWelcome"></span></div>
+      <div class="driver-grid">
+        <section class="panel driver-assignment">
+          <span class="eyebrow">CURRENT ASSIGNMENT</span><h2 id="driverAssignmentTitle">No active assignment</h2>
+          <div id="driverAssignmentDetails" class="assignment-details"><p>You do not have an active emergency assignment right now.</p></div>
+          <div class="field"><label for="driverStatus">Confirm duty status</label><select id="driverStatus"><option>Accepted</option><option>En Route</option><option value="Arrived" disabled>Arrived at pickup</option><option value="Picked Up" disabled>Picked Up (confirm patient aboard)</option><option value="Completed" disabled>Completed (automatic)</option></select></div>
+          <button class="primary-btn" id="updateDutyBtn" type="button">Update status</button>
+          <p class="form-message" id="driverMessage" role="status"></p>
+        </section>
+        <section class="panel map-panel">
+          <div class="panel-heading"><div><span class="eyebrow">ROUTE PREVIEW</span><h2>Assignment route</h2></div></div>
+          <div class="simulation-map-wrap">
+            <div id="driverMap"></div>
+            <div id="driverSimulationNotice" class="map-simulation-notice" role="status" aria-live="polite" hidden></div>
+            <div class="map-info-panel"><strong>POSITION SOURCE</strong><span>Saved route data · Not live GPS</span></div>
+          </div>
+          <div class="map-legend" aria-label="Map legend">
+            <span><i class="legend-symbol ambulance-symbol"></i>Ambulance</span>
+            <span><i class="legend-symbol emergency-symbol"></i>Emergency pickup</span>
+            <span><i class="legend-symbol hospital-symbol"></i>Hospital</span>
+            <span><i class="legend-symbol route-symbol"></i>OSRM routes</span>
+          </div>
+          <p class="map-caption">Teal shows the ambulance-to-emergency pickup route; green shows the saved OSRM route from pickup to the assigned hospital. Their ETAs are listed separately above. Follow local road conditions and emergency procedures.</p>
+          <div class="simulation-controls">
+            <button class="outline-btn" id="arrivalSimulationBtn" type="button" disabled>Simulate route to pickup</button>
+            <p id="arrivalSimulationMessage" role="status">Select En Route to start the journey and enable route simulation. Arrival and patient pickup are confirmed separately.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+    <p class="global-message" id="globalMessage" role="status"></p>
+  </main>
+
+  <footer><span>SAFER · Ambulance management prototype</span><span>Prototype only · Not connected to emergency dispatch services</span></footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="ambulance.js"></script>
+</body>
+</html>

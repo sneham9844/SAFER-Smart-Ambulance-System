@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAFER | Admin Dashboard</title>
+  <link rel="stylesheet" href="ambulance.css">
+</head>
+<body>
+  <aside class="command-sidebar" aria-label="SAFER primary navigation">
+    <a class="brand" href="admin-dashboard.html"><span class="brand-icon">✚</span><span>SAFER<small>EMERGENCY RESPONSE</small></span></a>
+    <span class="sidebar-section-label">OPERATIONS</span>
+    <nav class="sidebar-nav">
+      <a href="admin-dashboard.html" class="sidebar-link active" aria-current="page"><span class="sidebar-icon">⌂</span>Admin Dashboard</a>
+      <a href="index.html" class="sidebar-link"><span class="sidebar-icon">⌖</span>Emergency Reporting</a>
+      <a href="ambulance.html" class="sidebar-link"><span class="sidebar-icon">▰</span>Ambulance Management</a>
+      <a href="hospital-navigation.html" class="sidebar-link"><span class="sidebar-icon">✚</span>Hospital Navigation</a>
+      <a href="hospital-management.html" class="sidebar-link"><span class="sidebar-icon">▦</span>Hospital Directory</a>
+    </nav>
+    <div class="sidebar-footer">
+      <span class="sidebar-section-label">ACCESS</span>
+      <span class="sidebar-access-label">Administrator console</span>
+      <button class="sidebar-logout" id="dashboardLogout" type="button">Log out</button>
+    </div>
+  </aside>
+
+  <header class="navbar command-topbar">
+    <div class="topbar-title">
+      <span class="eyebrow">SAFER · ADMINISTRATION</span>
+      <strong>Emergency Response System</strong>
+      <small>Choose an operation to continue.</small>
+    </div>
+    <div class="topbar-tools">
+      <span class="prototype-state"><i></i> Prototype · Not live dispatch</span>
+      <button class="dashboard-logout" id="dashboardLogoutTop" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="page-heading">
+      <div>
+        <span class="eyebrow">ADMINISTRATION</span>
+        <h1>Admin Dashboard</h1>
+        <p>Emergency reports stay pending until you review the OSRM routes and confirm an ambulance allocation.</p>
+      </div>
+    </div>
+
+    <section class="admin-dashboard-grid" aria-label="Administrative interfaces">
+      <a class="admin-dashboard-card" href="ambulance.html">
+        <span class="eyebrow">DISPATCH CONTROL</span>
+        <h2>Ambulance Management</h2>
+        <p>Review incoming reports, compare available ambulances by OSRM route ETA, confirm an allocation, and manage the pickup simulation.</p>
+        <strong>Open Ambulance Management <span aria-hidden="true">→</span></strong>
+      </a>
+      <a class="admin-dashboard-card" href="hospital-navigation.html">
+        <span class="eyebrow">ROUTE COORDINATION</span>
+        <h2>Hospital Navigation</h2>
+        <p>Manually select and confirm a hospital destination, inspect OSRM routes, and start the journey simulation when ready.</p>
+        <strong>Open Hospital Navigation <span aria-hidden="true">→</span></strong>
+      </a>
+      <a class="admin-dashboard-card" href="hospital-management.html">
+        <span class="eyebrow">DIRECTORY</span>
+        <h2>Hospital Management</h2>
+        <p>Review and manage the saved hospital directory used by public reports and hospital navigation.</p>
+        <strong>Open Hospital Directory <span aria-hidden="true">→</span></strong>
+      </a>
+    </section>
+    <p class="global-message" id="dashboardMessage" role="status" aria-live="polite"></p>
+  </main>
+
+  <footer>
+    <span>SAFER · Admin dashboard</span>
+    <span>Prototype only · Not connected to emergency dispatch services</span>
+  </footer>
+  <script src="admin-dashboard.js"></script>
+</body>
+</html>

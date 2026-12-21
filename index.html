@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAFER | Emergency Report Prototype</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="ambulance.css">
+</head>
+<body class="public-report-page">
+
+    <header class="navbar command-topbar">
+        <div class="topbar-title">
+            <span class="eyebrow">SAFER · FIELD RESPONSE</span>
+            <strong>Emergency Response System</strong>
+            <small>Every Second Can Save a Life.</small>
+        </div>
+        <div class="topbar-tools">
+            <span class="prototype-state"><i></i> Prototype environment</span>
+            <nav class="entry-role-access" aria-label="Administrator access">
+                <a href="admin-login.html?role=admin">Admin Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="eyebrow">EMERGENCY RESPONSE · COLLEGE PROTOTYPE</span>
+            <h1>Every Second<br>Can <span>Save a Life.</span></h1>
+            <p>Share clear details about an emergency to support awareness and coordination.</p>
+            <a href="#emergencyForm" class="hero-button">Report an Emergency <span>→</span></a>
+            <p class="hero-note">Reports remain pending until an administrator reviews and allocates an ambulance. For emergencies in India, call 112.</p>
+        </div>
+
+        <div class="hero-visual">
+            <div class="visual-circle">
+                <div class="cross">✚</div>
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+            </div>
+            <div class="visual-caption">
+                <span class="live-dot"></span>
+                
+                Emergency report portal
+            </div>
+        </div>
+    </section>
+
+    <section class="steps">
+        <div><span>01</span><p>Report the emergency</p></div>
+        <div><span>02</span><p>Share your location</p></div>
+        <div><span>03</span><p>Review the report</p></div>
+    </section>
+
+    <main id="emergencyForm">
+        <div id="reporterStep" class="reporter-step">
+            <div class="section-heading">
+                <span class="eyebrow">STEP 1 OF 2 · REPORTER</span>
+                <h2>Who are you reporting as?</h2>
+                <p>Select the option that best describes your role in this emergency.</p>
+            </div>
+            <div class="reporter-options" role="group" aria-label="Choose your reporter role">
+                <button type="button" class="reporter-card" data-role="affected" aria-controls="emergencyFormData">
+                    <span class="reporter-card-icon" aria-hidden="true">✚</span>
+                    <span class="reporter-card-copy">
+                        <strong>I am the person affected</strong>
+                        <small>I'm reporting an emergency involving me.</small>
+                    </span>
+                    <span class="reporter-card-arrow" aria-hidden="true">→</span>
+                </button>
+                <button type="button" class="reporter-card" data-role="witness" aria-controls="emergencyFormData">
+                    <span class="reporter-card-icon witness-icon" aria-hidden="true">◎</span>
+                    <span class="reporter-card-copy">
+                        <strong>I am a witness</strong>
+                        <small>I'm reporting an emergency involving someone else.</small>
+                    </span>
+                    <span class="reporter-card-arrow" aria-hidden="true">→</span>
+                </button>
+            </div>
+            <p class="prototype-note">This is a college project prototype and does not send emergency services.</p>
+        </div>
+
+        <form id="emergencyFormData" hidden>
+            <div class="form-topline">
+                <button type="button" id="backToReporter" class="back-button">← Change reporter</button>
+                <span id="reporterRoleBadge" class="role-badge"></span>
+            </div>
+            <div class="form-intro">
+                <span class="eyebrow">STEP 2 OF 2 · EMERGENCY DETAILS</span>
+                <h2>Tell us what happened.</h2>
+                <p>Share the information that can help someone understand the situation.</p>
+            </div>
+            <div class="form-grid">
+                <div class="field">
+                    <label for="name">Full name <span>*</span></label>
+                    <input type="text" id="name" placeholder="Enter your name" required>
+                </div>
+
+                <div class="field">
+                    <label for="phone">Phone number <span>*</span></label>
+                    <input type="tel" id="phone" placeholder="Enter your phone number"
+                           required>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" placeholder="name@example.com">
+                </div>
+
+                <div class="field">
+                    <label for="emergencyType">Emergency type <span>*</span></label>
+                    <select id="emergencyType" required>
+                        <option value="">Select emergency type</option>
+                        <option value="Medical">Medical emergency</option>
+                        <option value="Accident">Road accident</option>
+                        <option value="Other">Other emergency</option>
+                    </select>
+                </div>
+                
+<div class="field full-width">
+    <label for="photo">Attach a photo (optional)</label>
+    <input
+        type="file"
+        id="photo"
+        accept="image/jpeg,image/png,image/webp"
+    >
+    <small>Upload a JPG, PNG, or WebP image.</small>
+</div>
+
+
+                <div class="field full-width">
+                    <label for="location">Emergency location <span>*</span></label>
+                    <input type="text" id="location"
+                           placeholder="Enter the address or use your location" required>
+                    <button type="button" id="locationBtn" class="location-button">
+                        ◎ Use my current location
+                    </button>
+                </div>
+
+                <div class="field full-width hospital-search-field">
+                    <label for="preferredHospitalSelect">Destination hospital (optional)</label>
+                    <select id="preferredHospitalSelect">
+                        <option value="">No preferred hospital</option>
+                    </select>
+                    <small id="preferredHospitalSearchStatus">Loading saved active hospitals…</small>
+                </div>
+
+                <div class="field full-width">
+                    <label for="description">Describe the emergency</label>
+                    <textarea id="description"
+                              placeholder="Share any important details..."></textarea>
+                </div>
+            </div>
+
+            <button type="submit" id="submitBtn" class="submit-button">
+                Submit Emergency Report <span>→</span>
+            </button>
+
+            <p id="message" role="status" aria-live="polite"></p>
+            <p class="privacy-note">Your contact details and location should be handled securely.</p>
+        </form>
+    </main>
+
+    <footer>
+        <span>SAFER · Emergency report prototype</span>
+        <span>Prototype assignment only; no emergency dispatch · For emergencies in India, call 112</span>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

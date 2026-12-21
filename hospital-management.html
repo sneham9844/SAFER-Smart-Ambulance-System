@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAFER | Hospital Directory</title>
+  <link rel="stylesheet" href="hospital-management.css">
+  <link rel="stylesheet" href="ambulance.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+  <aside class="command-sidebar" aria-label="SAFER primary navigation">
+    <a class="brand" href="index.html"><span class="brand-icon">✚</span><span>SAFER<small>EMERGENCY RESPONSE</small></span></a>
+    <span class="sidebar-section-label">OPERATIONS</span>
+    <nav class="sidebar-nav">
+      <a href="admin-dashboard.html" class="sidebar-link"><span class="sidebar-icon">⌂</span>Admin Dashboard</a>
+      <a href="index.html" class="sidebar-link"><span class="sidebar-icon">⌖</span>Emergency Reporting</a>
+      <a href="ambulance.html" class="sidebar-link"><span class="sidebar-icon">▰</span>Ambulance Management</a>
+      <a href="hospital-navigation.html" class="sidebar-link"><span class="sidebar-icon">✚</span>Hospital Navigation</a>
+      <a href="hospital-management.html" class="sidebar-link active" aria-current="page"><span class="sidebar-icon">▦</span>Hospital Directory</a>
+    </nav>
+    <div class="sidebar-footer">
+      <span class="sidebar-section-label">ACCESS</span>
+      <span class="sidebar-access-label">Administrator console</span>
+      <button class="sidebar-logout" id="logoutBtn" type="button" hidden>Log out</button>
+    </div>
+  </aside>
+
+  <header class="navbar command-topbar">
+    <div class="topbar-title"><span class="eyebrow">SAFER · HOSPITAL DIRECTORY</span><strong>Emergency Response System</strong><small>Every Second Can Save a Life.</small></div>
+    <div class="topbar-tools">
+      <span class="prototype-state"><i></i> Prototype · Saved directory</span>
+      <span class="notification-indicator" title="Notifications are not connected in this prototype" aria-label="Notifications are not connected">!</span>
+      <span class="profile-chip"><span class="profile-avatar">AD</span> Admin console</span>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="login-card" id="loginPanel">
+      <div class="section-heading">
+        <span class="eyebrow">ADMIN ACCESS · SAFER</span>
+        <h1>Hospital directory</h1>
+        <p>Hospital Directory uses the same administrator session as Ambulance Management.</p>
+      </div>
+      <p class="form-message" id="loginMessage" role="status">This page requires an administrator session. Sign in through Admin Login to continue.</p>
+      <a class="primary-btn full-btn shared-admin-login" href="admin-login.html?role=admin">Open Admin Login <span>→</span></a>
+    </section>
+
+    <section id="adminPanel" hidden>
+      <div class="page-heading">
+        <div><span class="eyebrow">FOURTH INTERFACE · ADMIN DIRECTORY</span><h1>Hospital directory management</h1><p>Manage records saved in SAFER's existing MongoDB hospitals collection. Only enter details supported by an official or authoritative source.</p></div>
+      </div>
+      <section class="panel hospital-management-panel">
+        <div class="panel-heading">
+          <div><span class="eyebrow">EXISTING HOSPITALS COLLECTION</span><h2>Manage saved hospitals</h2></div>
+          <button class="primary-btn" id="addHospitalBtn" type="button">＋ Add hospital</button>
+        </div>
+        <p class="simulation-help">Do not enter unverified phone numbers, facilities, bed availability, or hospital acceptance status. Inactive records are retained and can be reactivated.</p>
+        <div class="directory-search">
+          <label for="directorySearch">Search by official name or address</label>
+          <input type="search" id="directorySearch" placeholder="Search hospital records" autocomplete="off">
+          <label class="checkbox-label"><input type="checkbox" id="includeInactive"> Include inactive records</label>
+        </div>
+        <div id="hospitalDirectoryMessage" class="simulation-help" role="status"></div>
+        <div id="hospitalDirectoryList" class="hospital-directory-list"><p class="empty">Loading saved hospitals…</p></div>
+
+        <section class="panel hospital-details-panel" id="hospitalDetailsPanel" hidden>
+          <div class="panel-heading"><div><span class="eyebrow">HOSPITAL RECORD</span><h3>Hospital details</h3></div><button class="outline-btn" id="closeHospitalDetails" type="button">Close</button></div>
+          <p id="hospitalDetails" class="hospital-source-details"></p>
+        </section>
+
+        <section class="panel hospital-form-panel" id="hospitalFormPanel" hidden>
+          <div class="panel-heading"><div><span class="eyebrow" id="hospitalFormEyebrow">NEW DIRECTORY RECORD</span><h3 id="hospitalFormHeading">Add a hospital</h3></div><button class="icon-btn" id="closeHospitalForm" type="button" aria-label="Close hospital form">×</button></div>
+          <form id="hospitalForm" class="form-grid hospital-form-grid">
+            <div class="field"><label for="officialName">Official hospital name *</label><input id="officialName" required maxlength="160"></div>
+            <div class="field"><label for="hospitalType">Hospital type *</label><select id="hospitalType" required><option value="">Select type</option><option value="Government">Government</option><option value="Private">Private</option></select></div>
+            <div class="field full-width"><label for="hospitalAddress">Complete address or Google Maps link *</label><input id="hospitalAddress" required maxlength="500" autocomplete="off"><small>Paste a Google Maps link here to detect the location; shortened links are supported.</small></div>
+            <div class="field"><label for="hospitalLatitude">Latitude (optional)</label><input id="hospitalLatitude" type="number" step="any" min="-90" max="90"></div>
+            <div class="field"><label for="hospitalLongitude">Longitude (optional)</label><input id="hospitalLongitude" type="number" step="any" min="-180" max="180"></div>
+            <div class="field full-width hospital-location-picker">
+              <p class="simulation-help">Detected or manually selected coordinates must be within the supported Davangere routing area. Leave both blank if the location is not verified.</p>
+              <p id="hospitalLocationStatus" class="map-caption" role="status" aria-live="polite"></p>
+              <div id="hospitalLocationMap" role="region" aria-label="Select hospital location on the map"></div>
+              <div class="map-legend" aria-label="Map legend"><span><i class="legend-symbol hospital-symbol"></i>Selected hospital location</span><span><i class="legend-symbol route-symbol"></i>Click map to set coordinates</span></div>
+              <p class="map-caption">Verify the marker and click the map to adjust its position.</p>
+              <button class="outline-btn" id="clearHospitalLocation" type="button">Clear coordinates</button>
+            </div>
+            <div class="field"><label for="contactNumber">Contact number (optional)</label><input id="contactNumber" type="tel" maxlength="40"></div>
+            <div class="field"><label for="hospitalActive">Directory status *</label><select id="hospitalActive" required><option value="true">Active</option><option value="false">Inactive</option></select></div>
+            <div class="field full-width"><label for="hospitalSourceUrl">Official/authoritative source URL *</label><input id="hospitalSourceUrl" type="url" required placeholder="https://..."><small>Paste a public hospital or healthcare directory URL to draft available details. Imported values are unverified suggestions.</small><p id="hospitalImportStatus" class="map-caption" role="status" aria-live="polite"></p></div>
+            <div id="hospitalImportReview" class="field full-width" hidden><label class="checkbox-label"><input id="hospitalImportReviewed" type="checkbox"> I reviewed the suggestions, verified the details, and confirmed this source is authoritative.</label></div>
+            <div class="field full-width"><label for="hospitalFacilities">Verified facilities (one per line, optional)</label><textarea id="hospitalFacilities" rows="3" placeholder="Facility name | https://verified-source (leave blank if unverified)"></textarea></div>
+            <div class="field full-width"><label for="facilitiesSourceUrl">Shared facilities verification source URL</label><input id="facilitiesSourceUrl" type="url" placeholder="Optional if each facility line has its own source URL"></div>
+            <div class="form-actions"><button class="outline-btn" id="cancelHospitalForm" type="button">Cancel</button><button class="primary-btn" id="saveHospitalBtn" type="submit">Save hospital</button></div>
+          </form>
+          <p id="hospitalFormMessage" class="form-message" role="status"></p>
+        </section>
+      </section>
+    </section>
+    <p class="global-message" id="globalMessage" role="status"></p>
+  </main>
+
+  <footer><span>SAFER · Hospital directory</span><span>Verified records only · Existing MongoDB collection</span></footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="hospital-management.js"></script>
+</body>
+</html>

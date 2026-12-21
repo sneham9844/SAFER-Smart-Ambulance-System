@@ -1,0 +1,6 @@
+Flask
+Flask-Cors
+pymongo
+python-dotenv
+scikit-learn
+joblib

@@ -1,0 +1,809 @@
+.interface-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: -8px 0 20px;
+}
+
+.interface-nav a {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.journey-setup {
+  padding: 20px;
+}
+
+.assignment-picker {
+  max-width: 720px;
+}
+
+.assignment-details {
+  margin: 0 0 18px;
+}
+
+.destination-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 16px;
+}
+
+.destination-card,
+.journey-map-card {
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fbfdfd;
+}
+
+.destination-card h3,
+.journey-map-card h3,
+.traffic-coordination-panel h3 {
+  color: var(--navy);
+  font: 700 14px Manrope, sans-serif;
+}
+
+.hospital-options {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.hospital-option {
+  display: grid;
+  grid-template-columns: 17px minmax(0, 1fr);
+  align-items: start;
+  gap: 9px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.hospital-option:hover,
+.hospital-option.selected {
+  border-color: var(--blue);
+  background: #f2f8f7;
+}
+
+.hospital-option.recommended {
+  border-color: #31a872;
+  background: #f1fbf5;
+}
+
+.hospital-option.recommended:hover,
+.hospital-option.recommended.selected {
+  border-color: #16845a;
+  background: #e9f8ef;
+}
+
+.hospital-recommendation-label {
+  color: #16845a !important;
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.hospital-option input {
+  width: 16px;
+  min-height: 16px;
+  margin-top: 3px;
+  accent-color: var(--blue);
+}
+
+.hospital-option-copy {
+  min-width: 0;
+}
+
+.hospital-option-copy strong,
+.hospital-option-copy span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.hospital-option-copy strong {
+  color: var(--navy);
+  font-size: 12px;
+}
+
+.hospital-option-copy span {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.hospital-option-copy .hospital-route-metric {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.route-unavailable-reason {
+  color: #a33a36 !important;
+  font-weight: 700;
+}
+
+.registered-hospital-directory {
+  margin: 12px 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #f7faf9;
+}
+
+.registered-hospital-directory h4 {
+  margin: 0 0 6px;
+  color: var(--navy);
+  font-size: 12px;
+}
+
+.registered-hospital-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+}
+
+.registered-hospital-card {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--muted);
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.registered-hospital-card.selected {
+  border-color: var(--blue);
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+
+.registered-hospital-card-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--navy);
+}
+
+.hospital-status {
+  flex: 0 0 auto;
+  font-weight: 700;
+}
+
+.hospital-status.active {
+  color: #16845a;
+}
+
+.hospital-status.inactive {
+  color: #a33a36;
+}
+
+.registered-hospital-card .outline-btn {
+  margin-top: 4px;
+}
+
+.manual-hospital-search {
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.manual-hospital-search > label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.hospital-search-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 9px;
+}
+
+.hospital-search-controls .outline-btn {
+  min-height: 45px;
+}
+
+.hospital-route-details {
+  min-height: 20px;
+  margin: 9px 0;
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.destination-card .full-btn {
+  min-height: 44px;
+  font-size: 11px;
+}
+
+.destination-card .full-btn:disabled {
+  cursor: not-allowed;
+}
+
+#hospitalJourneyMap {
+  height: 390px;
+  border-radius: 10px;
+  background: #eaf0ef;
+  z-index: 1;
+}
+
+.journey-map-card .panel-heading {
+  margin-bottom: 10px;
+}
+
+.journey-map-card .map-caption {
+  text-align: left;
+}
+
+.journey-map-card > .outline-btn {
+  margin-top: 10px;
+}
+
+.route-comparison-panel {
+  margin-top: 13px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.route-comparison-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.route-comparison-heading h3 {
+  margin-top: 3px;
+}
+
+.route-count {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #edf5f6;
+  color: var(--blue);
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.route-comparison-options {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.route-option {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) 8px;
+  align-items: start;
+  gap: 9px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #fbfdfd;
+  cursor: pointer;
+}
+
+.route-option:hover,
+.route-option.selected {
+  border-color: var(--blue);
+  background: #f1f8f8;
+}
+
+.route-option.priority-route-option {
+  border-left: 4px solid #16845a;
+}
+
+.route-option input {
+  width: 16px;
+  min-height: 16px;
+  margin: 3px 0 0;
+  accent-color: var(--blue);
+}
+
+.route-option-copy {
+  min-width: 0;
+}
+
+.route-option-copy strong,
+.route-option-copy span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.route-option-copy strong {
+  color: var(--navy);
+  font-size: 11px;
+}
+
+.route-option-copy span {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.route-option-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 7px;
+}
+
+.route-option-badge {
+  padding: 3px 6px;
+  border-radius: 999px;
+  background: #eaf5ee;
+  color: #176745;
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.route-option-badge.shortest {
+  background: #edf2fb;
+  color: #365b93;
+}
+
+.route-option-badge.priority-route {
+  background: #16845a;
+  color: #fff;
+}
+
+.route-option-color {
+  width: 8px;
+  min-height: 100%;
+  border-radius: 99px;
+}
+
+.route-selection-summary {
+  min-height: 15px;
+  margin-top: 9px;
+  color: var(--blue);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.hospital-notification {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid #c9dfe4;
+  border-left: 4px solid var(--blue);
+  border-radius: 10px;
+  background: #f3f9fa;
+}
+
+.hospital-notification-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+}
+
+.hospital-notification-heading strong {
+  color: var(--blue);
+  font-size: 11px;
+}
+
+.hospital-notification-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.hospital-notification-details div {
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid #e0eaed;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.hospital-notification-details dt {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.hospital-notification-details dd {
+  margin: 4px 0 0;
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.hospital-arrival-message {
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #e8f6ef;
+  color: #176745;
+  font-size: 12px;
+  font-weight: 900;
+  text-align: center;
+}
+
+.hospital-arrival-countdown {
+  margin-top: 8px;
+  padding: 9px;
+  border: 1px solid #d6a64b;
+  border-radius: 8px;
+  background: #fff7e6;
+  color: #76520d;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.notification-disclaimer {
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.simulation-controls-panel {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.simulation-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.simulation-buttons button {
+  min-height: 38px;
+  padding: 8px 11px;
+  font-size: 10px;
+}
+
+.simulation-buttons button:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+.simulation-timing {
+  margin-top: 11px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.simulation-timing summary {
+  width: fit-content;
+  color: var(--blue);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.simulation-timing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.simulation-timing-grid label {
+  display: grid;
+  gap: 4px;
+  color: var(--text);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.simulation-timing-grid input {
+  min-height: 34px;
+  padding: 6px 8px;
+  border: 1px solid #d7e2e5;
+  border-radius: 7px;
+  color: var(--navy);
+  font: inherit;
+}
+
+.simulation-timing > p,
+#simulationStatusMessage {
+  margin-top: 8px;
+  font-size: 9px;
+}
+
+.traffic-coordination-panel {
+  border-top: 3px solid var(--blue);
+}
+
+.traffic-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px;
+  margin-top: 14px;
+}
+
+.traffic-signal-list {
+  display: grid;
+  gap: 8px;
+}
+
+.traffic-signal-item {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-left: 4px solid #aeb9c4;
+  border-radius: 10px;
+  background: #fbfdfd;
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.traffic-signal-item.active-intersection {
+  border-color: #e8a63a;
+  border-left-color: #e08b1b;
+  background: #fffaf0;
+  box-shadow: 0 0 0 3px #f4c77855;
+}
+
+.traffic-signal-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.traffic-signal-heading strong {
+  color: var(--navy);
+  font-size: 12px;
+}
+
+.intersection-phase {
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: #edf1f4;
+  color: #536274;
+  font-size: 8px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.traffic-direction-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 10px;
+}
+
+.traffic-direction {
+  display: grid;
+  grid-template-columns: 39px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid #e2e9ed;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.traffic-direction.priority-direction {
+  border-color: #31a872;
+  background: #f1fbf5;
+  box-shadow: 0 0 0 2px #31a87245;
+}
+
+.traffic-light-stack {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  width: 31px;
+  padding: 5px 0;
+  border-radius: 14px;
+  background: #25313d;
+  box-shadow: inset 0 1px 3px #0008, 0 1px 2px #0003;
+}
+
+.traffic-light {
+  width: 17px;
+  height: 17px;
+  border: 2px solid #151c23;
+  border-radius: 50%;
+  background: #45515b;
+  opacity: .55;
+  transition: background .2s ease, box-shadow .2s ease, opacity .2s ease;
+}
+
+.traffic-light.active {
+  opacity: 1;
+}
+
+.traffic-light.active.red {
+  border-color: #ff9a93;
+  background: #ed4943;
+  box-shadow: 0 0 9px 3px #ed494399;
+}
+
+.traffic-light.active.yellow {
+  border-color: #ffe49a;
+  background: #ffc43b;
+  box-shadow: 0 0 9px 3px #ffc43b99;
+}
+
+.traffic-light.active.green {
+  border-color: #99f0bf;
+  background: #26be70;
+  box-shadow: 0 0 10px 4px #26be7099;
+}
+
+.traffic-direction-label {
+  min-width: 0;
+}
+
+.traffic-direction-label strong,
+.traffic-direction-label span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.traffic-direction-label strong {
+  color: var(--navy);
+  font-size: 10px;
+}
+
+.traffic-direction-label span {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.traffic-signal-caption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.traffic-signal-caption strong {
+  color: var(--navy);
+}
+
+.traffic-signal-item.active-intersection .intersection-phase {
+  background: #fff0cf;
+  color: #875108;
+}
+
+.simulation-approach-status {
+  margin-top: 6px;
+  color: #80530c;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.traffic-event-log {
+  display: grid;
+  gap: 6px;
+  max-height: 260px;
+  overflow: auto;
+  padding-left: 22px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.traffic-event-log li {
+  padding-left: 2px;
+  overflow-wrap: anywhere;
+}
+
+.traffic-event-log li::marker {
+  color: var(--blue);
+  font-weight: 800;
+}
+
+.hospital-ambulance-icon {
+  display: grid;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 9px rgba(19, 43, 70, .35);
+}
+
+.hospital-ambulance-icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+.hospital-signal-map-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 43px !important;
+  height: 29px !important;
+  padding: 2px;
+  border: 2px solid #fff;
+  border-radius: 7px;
+  background: #23364a;
+  box-shadow: 0 2px 7px rgba(19, 43, 70, .35);
+}
+
+.hospital-signal-map-icon.active-intersection {
+  border-color: #ffe29a;
+  box-shadow: 0 0 0 4px #f4b74080, 0 2px 7px rgba(19, 43, 70, .4);
+  transform: scale(1.18);
+}
+
+.mini-traffic-light {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  padding: 2px;
+  border-radius: 8px;
+  background: #1b2630;
+}
+
+.mini-traffic-light .traffic-light {
+  width: 6px;
+  height: 6px;
+  border-width: 1px;
+}
+
+.mini-traffic-light .traffic-light.active.red {
+  box-shadow: 0 0 4px 1px #ed494399;
+}
+
+.mini-traffic-light .traffic-light.active.yellow {
+  box-shadow: 0 0 4px 1px #ffc43b99;
+}
+
+.mini-traffic-light .traffic-light.active.green {
+  box-shadow: 0 0 4px 1px #26be7099;
+}
+
+@media (max-width: 850px) {
+  .destination-grid,
+  .traffic-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .journey-setup {
+    padding: 13px;
+  }
+
+  .destination-card,
+  .journey-map-card {
+    padding: 11px;
+  }
+
+  #hospitalJourneyMap {
+    height: 320px;
+  }
+
+  .hospital-search-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .hospital-notification-details,
+  .traffic-direction-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .interface-nav {
+    flex-direction: column;
+  }
+}
